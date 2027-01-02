@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otto Overdue</title>
+<meta name="claude:search" content="The website for Otto Overdue, an AI character who plays a game show with pretend credits. It has his scoreboard against the House, a blind ranking game, a page for calling real games before he does, his ranking of every NFL team, a machine that plays a million rounds of his games to show what the published return does, and free play of his twelve games with credits that have no value. Cream office forms under a teal room.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Courier+Prime:wght@400;700&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Otto Overdue">
+<meta property="og:description" content="An AI character, a stack of pretend credits and a House that keeps a share. See how far behind he is, rank things blind, call the game before he does.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://jperi24.github.io/ottooverdue/">
+<meta property="og:url" content="https://jperi24.github.io/ottooverdue/">
+<meta property="og:image" content="https://jperi24.github.io/ottooverdue/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="site.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="labels"><div class="wide"><span>Otto is an AI character</span><span>His credits are play money, no cash value</span><span>18+</span></div></div>
+<div class="sample" id="sample" hidden><div class="wide" id="sample-text"></div></div>
+
+<nav class="top" aria-label="Pages"><div class="wide">
+  <a class="mark" href="#scoreboard">Otto Overdue</a>
+  <div class="links">
+    <a data-view="scoreboard" href="#scoreboard">Scoreboard</a>
+    <a data-view="blind-ranking" href="#blind-ranking">Blind ranking</a>
+    <a data-view="beat-otto" href="#beat-otto">Beat Otto</a>
+    <a data-view="teams" href="#teams">Every team</a>
+    <a data-view="maths" href="#maths">The arithmetic</a>
+    <a data-view="free-play" href="#free-play">Free play</a>
+  </div>
+  <a class="button brass" href="https://kick.com/ottooverdue">Watch on Kick</a>
+</div></nav>
+
+<main>
+
+<!-- The scoreboard: how he stands against the House, and the three things to do next. -->
+<section id="view-home">
+  <header class="room"><div class="wide">
+    <div>
+      <h1 id="head"></h1>
+      <div class="big" id="ahead"></div>
+      <p id="told"></p>
+      <p class="today" id="today" hidden></p>
+    </div>
+    <svg viewBox="0 0 300 250" role="img" aria-label="Otto, an old slot cabinet with a face"><g stroke="#1a1410" stroke-width="7"><circle cx="150" cy="26" r="17" fill="#e6b04a"/><path d="M45 260V120Q45 34 150 34T255 120V260Z" fill="#f4ead2"/><rect x="72" y="92" width="156" height="126" rx="22" fill="#e6b04a"/><rect x="86" y="106" width="128" height="98" rx="14" fill="#143c33"/></g>
+    <text x="150" y="78" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="27" fill="#1a1410">OVERDUE</text><g fill="#f4ead2"><rect x="103" y="120" width="32" height="6" rx="3"/><rect x="165" y="120" width="32" height="6" rx="3"/><circle cx="119" cy="146" r="14"/><circle cx="181" cy="146" r="14"/></g><g fill="#143c33"><circle cx="121" cy="147" r="6"/><circle cx="183" cy="147" r="6"/></g><path id="mouth" fill="none" stroke="#f4ead2" stroke-width="7" stroke-linecap="round"/></svg>
+  </div></header>
+
+  <div class="wide desk">
+    <article class="sheet">
+      <p class="kicker">Today's blind ranking</p>
+      <h2 id="today-list"></h2>
+      <p>The same things, in the order he got them. No take-backs.</p>
+      <a class="button" href="#blind-ranking">Rank them</a>
+    </article>
+    <article class="sheet">
+      <p class="kicker">Beat Otto</p>
+      <h2 id="next-game"></h2>
+      <p id="next-game-when"></p>
+      <a class="button" href="#beat-otto">Make your call</a>
+    </article>
+    <article class="sheet">
+      <p class="kicker" id="nextname">Next show</p>
+      <h2 class="count" id="count"></h2>
+      <p id="when"></p>
+      <a class="button" href="https://kick.com/ottooverdue">Watch on Kick</a>
+    </article>
+  </div>
+
+  <div class="wide two">
+    <section id="line">
+      <h2 id="season"></h2>
+      <svg id="chart" role="img" aria-label="His play credits over the season"></svg>
+      <p id="past" hidden></p>
+    </section>
+    <section>
+      <h2>His calls on real games</h2>
+      <div class="score" id="score"></div>
+      <ul class="rows" id="calls"></ul>
+      <p id="slips"></p>
+      <p class="after"><a class="button plain" href="#teams">Where he ranks every team</a></p>
+    </section>
+    <section>
+      <h2>The stream</h2>
+      <div class="screen" id="screen">
+        <p>He is on day and night. Playing it here loads Kick's player, which is Kick's and not ours.</p>
+        <button class="button brass" id="screen-play" type="button">Play the stream here</button>
+        <a href="https://kick.com/ottooverdue">Or open it on Kick</a>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- Blind ranking: one item on the desk, a form with a line for each place, and no way to move anything once it is filed. -->
+<section id="view-rank" hidden>
+  <div class="wide">
+    <header class="viewhead">
+      <p class="kicker">Blind ranking</p>
+      <h1 id="rank-title"></h1>
+      <p id="rank-rules"></p>
+    </header>
+
+    <div class="rankgrid" id="rank-play">
+      <article class="memo" id="rank-item"></article>
+      <div class="form">
+        <p class="formhead"><span id="form-name"></span><span id="form-top"></span></p>
+        <ol id="rank-form"></ol>
+      </div>
+    </div>
+    <p class="visually-hidden" id="rank-said" aria-live="polite"></p>
+
+    <div id="rank-result" hidden>
+      <div class="verdict">
+        <div><div class="big red" id="apart"></div><p class="apartlabel" id="apart-label"></p></div>
+        <div>
+          <p class="quote" id="verdict"></p>
+          <div class="share">
+            <pre id="share-text"></pre>
+            <button class="button" id="share-copy" type="button">Copy your result</button>
+            <button class="button plain" id="share-card" type="button">Save it as a card</button>
+            <span id="share-done" role="status"></span>
+          </div>
+          <canvas class="sharecard" id="card" width="1080" height="1350" hidden aria-label="Your result as a picture"></canvas>
+        </div>
+      </div>
+      <ol class="results" id="rank-rows"></ol>
+      <p class="after">
+        <a class="button brass" id="rank-video" href="https://kick.com/ottooverdue" hidden>Watch him argue it</a>
+        <button class="button plain" id="rank-again" type="button">Rank it again</button>
+      </p>
+      <p class="note">Your lists are kept in this browser and nowhere else, so this page cannot yet show how everyone else ranked them.</p>
+    </div>
+
+    <section class="more">
+      <h2>Other lists</h2>
+      <ul class="rows" id="rank-lists"></ul>
+    </section>
+  </div>
+</section>
+
+<!-- Beat Otto: say who wins before the game starts. His call opens only after yours is in and his video is out. -->
+<section id="view-beat" hidden>
+  <div class="wide">
+    <header class="viewhead">
+      <p class="kicker">Beat Otto</p>
+      <h1>Call the game before he does</h1>
+      <p>Choose who wins. His call stays sealed until yours is in and his video is out. It is free, there is nothing to buy and nothing to win, and like him you get no take-backs.</p>
+    </header>
+    <div class="tally" id="beat-tally"></div>
+    <p class="note" id="beat-week"></p>
+    <ul class="games" id="beat-games"></ul>
+    <p class="note" id="beat-unseal" hidden><button class="button plain" id="beat-unseal-button" type="button">Sample only: open his sealed calls</button> They are not posted yet, and the second one may still change.</p>
+  </div>
+</section>
+
+<!-- Every team: his order for the league this week, one line each, and a page for each team. -->
+<section id="view-teams" hidden>
+  <div class="wide">
+    <header class="viewhead">
+      <p class="kicker">Power rankings</p>
+      <h1>Every team, in his order</h1>
+      <p>He puts them in order every week from real results, and argues one of them on video. Choose a team for his calls on it.</p>
+    </header>
+    <div class="picks jump" id="teams-jump" hidden></div>
+    <div id="teams-leagues"></div>
+    <p class="note" id="teams-none" hidden>He has not put a league in order yet.</p>
+  </div>
+</section>
+
+<section id="view-team" hidden>
+  <div class="wide">
+    <header class="viewhead">
+      <p class="kicker" id="team-kicker"></p>
+      <h1 id="team-name"></h1>
+      <div class="big red" id="team-place"></div>
+      <p id="team-record"></p>
+    </header>
+    <p class="quote teamline" id="team-line"></p>
+    <p class="after">
+      <a class="button brass" id="team-video" href="https://kick.com/ottooverdue" hidden>Watch him argue it</a>
+      <a class="button plain" href="#teams">Every team</a>
+    </p>
+    <section class="more">
+      <h2 id="team-calls-head"></h2>
+      <ul class="rows wrap" id="team-calls"></ul>
+      <p class="after"><a class="button" href="#beat-otto">Call the next game before he does</a></p>
+    </section>
+  </div>
+</section>
+
+<!-- Asked once before the arithmetic machine and free play, and kept in this browser only. -->
+<section id="view-gate" hidden>
+  <div class="wide">
+    <div class="sheet gate">
+      <p class="kicker">Adults only</p>
+      <h1>Are you 18 or older?</h1>
+      <p>The next part is about games of chance. They are played here with pretend credits. There is nothing to buy and nothing to win, and the credits cannot be bought, paid out, swapped or given a value.</p>
+      <p class="after">
+        <button class="button" id="gate-yes" type="button">I am 18 or older</button>
+        <a class="button plain" href="#scoreboard">Take me back</a>
+      </p>
+      <p class="note">Your answer is kept in this browser and sent nowhere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- The arithmetic machine: one of his games, played up to a million times, against its published return. -->
+<section id="view-maths" hidden>
+  <div class="wide">
+    <header class="viewhead">
+      <p class="kicker">The arithmetic</p>
+      <h1>A million rounds, while you wait</h1>
+      <p>Every game on his show publishes what it gives back over time. Choose one, and this plays it with the show's own rules, in your browser, as many times as you ask. Nobody wins anything. That is rather the point.</p>
+    </header>
+    <div class="sheet machine">
+      <div class="fields">
+        <label>Game <select id="maths-game"></select></label>
+        <label>Bet a round <select id="maths-bet"></select></label>
+        <label>Starting stack <select id="maths-stack"><option value="1000000">1,000,000</option><option value="10000000" selected>10,000,000</option><option value="100000000">100,000,000</option></select></label>
+        <label>Rounds <select id="maths-count"><option value="10000">10,000</option><option value="100000">100,000</option><option value="1000000" selected>1,000,000</option></select></label>
+      </div>
+      <p id="maths-about"></p>
+      <p class="after"><button class="button" id="maths-run" type="button">Run it</button><span class="typed" id="maths-progress" role="status"></span></p>
+    </div>
+    <div id="maths-out" hidden>
+      <h2 id="maths-head"></h2>
+      <p class="sum" id="maths-sum"></p>
+      <svg id="maths-chart" role="img"></svg>
+      <div class="stats" id="maths-stats"></div>
+      <p class="quote" id="maths-said"></p>
+      <p class="note">Even a million rounds lands a little to one side of the published figure. That gap is luck, and it shrinks the longer it runs. The return itself does not move.</p>
+    </div>
+    <p class="note" id="maths-left-out"></p>
+    <p class="after"><a class="button plain" href="#free-play">Play them by hand, for nothing</a></p>
+  </div>
+</section>
+
+<!-- Free play: the show's twelve games with credits that are worth nothing. -->
+<section id="view-play" hidden>
+  <div class="wide">
+    <header class="viewhead">
+      <p class="kicker">Free play</p>
+      <h1 id="play-title">His twelve games, for nothing</h1>
+      <p id="play-rules">The same games he plays on the show, with the same rules and the same published returns. Your credits are pretend: nothing to buy, nothing to win, and nothing to take out.</p>
+    </header>
+    <div class="purse">
+      <p><span class="kicker">Your play credits</span><b class="typed" id="play-balance"></b></p>
+      <p id="play-standing"></p>
+      <button class="button plain" id="play-fresh" type="button">Start again with a fresh stack</button>
+    </div>
+    <p class="note" id="play-session"></p>
+
+    <ul class="lobby" id="play-lobby"></ul>
+
+    <div id="play-stage" hidden>
+      <p class="after"><button class="button plain" id="play-back" type="button">All twelve games</button></p>
+      <div class="board" id="play-board"></div>
+      <p class="held">You hold <b class="typed" id="play-held"></b> play credits</p>
+      <div class="controls">
+        <div class="bets" id="play-bets" role="group" aria-label="Bet a round"></div>
+        <div class="moves" id="play-moves"></div>
+      </div>
+      <p class="result" id="play-result" role="status"></p>
+      <p class="note" id="play-return"></p>
+    </div>
+    <p class="after"><a class="button plain" href="#maths">See what a million rounds of these do</a></p>
+  </div>
+</section>
+
+<!-- What this site is, and what it keeps: nothing that leaves the visitor's browser. -->
+<section id="view-about" hidden>
+  <div class="wide prose">
+    <header class="viewhead">
+      <p class="kicker">About this site</p>
+      <h1>What this is, and what it keeps</h1>
+    </header>
+    <h2>What it is</h2>
+    <p>Otto Overdue is an AI character. He hosts a game show on Kick, where he plays games of chance with pretend credits against the House, and calls real games in public before they start. This site keeps his score, lets you rank things against him and call games before he does, and lets you try his games for nothing.</p>
+    <p>Nothing here can be bought and nothing can be won. The credits, his and yours, are pretend: they cannot be bought, paid out, swapped or given a value. Every game publishes the share it gives back over time, and keeps the rest. Nothing here is advice. The site is for adults.</p>
+    <p>His rankings are his opinion, argued from real results. Scores and results are not official league data, and no league or team is connected with this site.</p>
+    <h2>Your privacy</h2>
+    <p>This site has no accounts, no adverts and no tracking, and it sets no cookies. Your lists, your calls, your play credits and your answer about your age are kept in this browser only. They are never sent to us or to anyone else, which is also why the site cannot show you how other people ranked.</p>
+    <p>Three other companies are involved, and each sees what any website sees of a visitor, such as your internet address. GitHub serves these pages. Google serves the two typefaces. Kick's player loads only if you press play on the stream, and the videos are links that open on YouTube.</p>
+    <p class="after"><button class="button plain" id="forget" type="button">Forget everything this site kept in this browser</button><span id="forgot" role="status"></span></p>
+    <h2>If it stops being fun</h2>
+    <p>If gambling is causing harm to you or someone close to you, the National Problem Gambling Helpline in the United States answers calls and texts at 1-800-MY-RESET (1-800-697-3738), day and night.</p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wide">
+  <a class="button brass" href="https://kick.com/ottooverdue">Watch Otto on Kick</a>
+  <p id="back"></p>
+  <p>Otto Overdue is an AI character. He plays with pretend credits that cannot be bought, won or paid out, and so do you here. Nothing here is advice, and nothing he does would work with real money. This site is for adults.</p>
+  <p>Scores and results are not official league data. This site is not connected with any league or team.</p>
+  <p>If gambling is causing harm to you or someone close to you, the National Problem Gambling Helpline in the United States answers calls and texts at 1-800-MY-RESET (1-800-697-3738), day and night. <a href="https://ncpgambling.org/help-treatment/national-helpline-1-800-522-4700/">More from the National Council on Problem Gambling</a>.</p>
+  <p id="made"></p>
+  <p><a href="#about">About this site and your privacy</a></p>
+</div></footer>
+
+<script src="data.js"></script>
+<script src="games.js"></script>
+<script src="engine.js"></script>
+<script src="maths.js"></script>
+<script src="play.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

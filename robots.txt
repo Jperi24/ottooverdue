@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jperi24.github.io/ottooverdue/sitemap.xml
